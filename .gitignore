@@ -5,5 +5,3 @@ terraform-visual*
 .vscode*
 .idea
 *.auto.tfvars
-.infracost/
-src/*.tfvars
