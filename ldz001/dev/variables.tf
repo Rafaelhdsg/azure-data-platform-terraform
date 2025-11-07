@@ -1,0 +1,15 @@
+variable "location" {
+  description = "The Azure region for the dev environment."
+  type        = string
+  default     = "East US"
+}
+
+variable "tags" {
+  description = "A map of tags to apply to all resources in the dev environment."
+  type        = map(string)
+  default = {
+    environment = "dev"
+    project     = "Azure Data Platform"
+    owner       = "Rafael Guedes"
+  }
+}
