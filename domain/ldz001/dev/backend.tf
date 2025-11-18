@@ -2,7 +2,7 @@
 
 terraform {
   backend "azurerm" {
-    resource_group_name  = "rg-terraform-state-prod"
+    resource_group_name  = "rg-terraform-state"
     storage_account_name = "sttfstateplatform"
     container_name       = "tfstate"
     key                  = "ldz001/dev/data-platform.terraform.tfstate"

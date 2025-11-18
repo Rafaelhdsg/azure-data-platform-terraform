@@ -1,7 +1,7 @@
 variable "location" {
   description = "The Azure region for the dev environment."
   type        = string
-  default     = "East US"
+  default     = "eastus"
 }
 
 variable "tags" {
@@ -9,7 +9,8 @@ variable "tags" {
   type        = map(string)
   default = {
     environment = "dev"
-    project     = "Azure Data Platform"
-    owner       = "Rafael Guedes"
+    ldz         = "ldz001"
+    owner       = "rafael.guedes"
+    project     = "data-platform"
   }
 }
