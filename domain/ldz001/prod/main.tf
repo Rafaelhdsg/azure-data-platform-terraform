@@ -1,8 +1,8 @@
-# LDZ001 Development Environment - Terraform orchestration for Data Platform components (ADF + Databricks)
+# LDZ001 Production Environment - Terraform orchestration for Data Platform components (ADF + Databricks)
 
 # Creates the Resource Group for this environment
 resource "azurerm_resource_group" "rg" {
-  name     = "rg-ldz001-dev"
+  name     = "rg-${local.prefix}"
   location = var.location
   tags     = var.tags
 }
@@ -11,7 +11,7 @@ resource "azurerm_resource_group" "rg" {
 module "data_factory" {
   source = "../../modules/adf"
 
-  adf_name            = "adf-ldz001-dev"
+  adf_name            = "adf-${local.prefix}"
   resource_group_name = azurerm_resource_group.rg.name
   location            = azurerm_resource_group.rg.location
   tags                = var.tags
@@ -21,9 +21,12 @@ module "data_factory" {
 module "databricks" {
   source = "../../modules/databricks"
 
-  databricks_workspace_name = "dbw-ldz001-dev"
+  databricks_workspace_name = "dbw-${local.prefix}"
   resource_group_name       = azurerm_resource_group.rg.name
   location                  = azurerm_resource_group.rg.location
-  sku                       = "standard"
-  tags                      = var.tags
+
+  # Production-grade SKU for higher resilience and performance
+  sku = "premium"
+
+  tags = var.tags
 }
